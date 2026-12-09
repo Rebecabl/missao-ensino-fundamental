@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#582ea6">
+<title>Missão Ensino Fundamental</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./assets/lumi.svg">
+<link rel="apple-touch-icon" href="./assets/icon-192.png">
+<link rel="stylesheet" href="./css/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="frame bar">
+    <a href="./" class="brand">
+      <svg class="brand-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      <span>Missão Ensino Fundamental</span>
+    </a>
+    <div id="xp" class="xp"></div>
+  </div>
+</header>
+<main id="main" class="frame">
+  <section class="hero">
+    <div>
+      <p class="kicker">Plataforma Educacional</p>
+      <h1>Missão Ensino Fundamental</h1>
+      <p>Oi, eu sou a Lumi! Escolha uma matéria para estudar, praticar e acompanhar seu progresso.</p>
+    </div>
+    <img src="./assets/lumi.svg" alt="Lumi, um livro sorridente com uma estrela" width="192" height="192">
+  </section>
+
+  <h2 class="heading">Matérias disponíveis</h2>
+  <div id="subjects" class="grid"></div>
+
+  <section class="card">
+    <h2>Sobre a plataforma</h2>
+    <p class="muted">Cada matéria conta com trilha de aulas interativas, banco de questões com explicação pedagógica, revisão inteligente de erros, desafio misto, simulado com nota e relatório imprimível em PDF — tudo funcionando offline.</p>
+  </section>
+</main>
+<script>
+'use strict';
+const SUBJECTS = [
+  {
+    title: 'Língua Portuguesa',
+    href: './portugues/',
+    key: 'missao-portugues:progresso:1',
+    lessons: 20,
+    questions: 251,
+    icon: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/>'
+  },
+  {
+    title: 'Matemática',
+    href: './matematica/',
+    key: 'missao-matematica:progresso:1',
+    lessons: 20,
+    questions: 240,
+    icon: '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>'
+  },
+  {
+    title: 'História',
+    href: './historia/',
+    key: 'missao-historia:progresso:1',
+    lessons: 20,
+    questions: 80,
+    icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>'
+  },
+  {
+    title: 'Geografia',
+    href: './geografia/',
+    key: 'missao-geografia:progresso:1',
+    lessons: 20,
+    questions: 80,
+    icon: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'
+  }
+];
+
+let totalXp = 0;
+const grid = document.querySelector('#subjects');
+grid.innerHTML = SUBJECTS.map(sub => {
+  let hits = 0;
+  let doneLessons = 0;
+  try {
+    const raw = JSON.parse(localStorage.getItem(sub.key) || '{}');
+    if (Array.isArray(raw.attempts)) hits = raw.attempts.filter(a => a.ok).length;
+    if (raw.lessons && typeof raw.lessons === 'object') {
+      doneLessons = Object.values(raw.lessons).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
+    }
+  } catch {}
+  const xp = hits * 10;
+  totalXp += xp;
+  const pct = Math.min(100, Math.round((doneLessons / sub.lessons) * 100));
+  return '<a class="tile" href="' + sub.href + '">'
+    + '<div class="tile-top"><span class="tile-icon"><svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">' + sub.icon + '</svg></span>'
+    + '<span class="tile-badge">' + xp + ' XP</span></div>'
+    + '<h3>' + sub.title + '</h3>'
+    + '<div class="tile-meta">'
+    + '<div class="mini-progress" aria-hidden="true"><span style="width:' + pct + '%"></span></div>'
+    + '<div class="tile-meta-row"><span>' + doneLessons + '/' + sub.lessons + ' aulas</span><span>' + sub.questions + ' questões</span></div>'
+    + '</div></a>';
+}).join('');
+
+document.querySelector('#xp').innerHTML = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>' + totalXp + ' XP</span>';
+</script>
+</body>
+</html>
