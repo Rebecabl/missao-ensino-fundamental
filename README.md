@@ -1,6 +1,6 @@
 # Missão Ensino Fundamental
 
-Plataforma educacional gamificada (PWA offline-first) para estudantes do Ensino Fundamental, reunindo **4 áreas do conhecimento**, **16 módulos**, **80 aulas interativas** e **651 questões comentadas** em um único portal responsivo.
+Plataforma educacional gamificada (PWA offline-first) para estudantes do Ensino Fundamental, reunindo **4 áreas do conhecimento**, **20 módulos**, **100 aulas interativas** e **731 questões comentadas** em um único portal responsivo.
 
 **Acesse a plataforma publicada:** https://rebecabl.github.io/missao-ensino-fundamental/
 
@@ -12,7 +12,7 @@ Plataforma educacional gamificada (PWA offline-first) para estudantes do Ensino 
 | :--- | :---: | :---: | :---: | :--- |
 | **Língua Portuguesa** | 4 (Numerais, Verbos, Interjeições, Sujeito e Predicado) | 20 | 251 | [Abrir](./portugues/) |
 | **Matemática** | 4 (Medidas de tempo, Temperatura, Geometria e figuras, Probabilidade e estatística) | 20 | 240 | [Abrir](./matematica/) |
-| **História** | 4 (Fontes históricas e tempo, Povos e formação do Brasil, Brasil Colônia e Independência, Cidadania e República) | 20 | 80 | [Abrir](./historia/) |
+| **História** | 8 (Fontes e tempo, Povos do Brasil, Colônia e Independência, Cidadania e República, Imigração, Fim da escravidão, Diversidade religiosa, Comunicação e fake news) | 40 | 160 | [Abrir](./historia/) |
 | **Geografia** | 4 (Paisagens e espaço, Cartografia e orientação, Relevo/clima/água, Brasil e meio ambiente) | 20 | 80 | [Abrir](./geografia/) |
 
 ---

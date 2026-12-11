@@ -17,6 +17,10 @@ const SVG_PATHS = {
   p: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
   c: '<circle cx="12" cy="5" r="3"/><line x1="12" x2="12" y1="22" y2="8"/><path d="M5 12H2a10 10 0 0 0 20 0h-3"/>',
   r: '<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><polygon points="12 2 20 7 4 7"/>',
+  i: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
+  e: '<rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  d: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  k: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>',
   praticar: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   revisar: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   desafio: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
@@ -216,7 +220,7 @@ function config(mode, topic) {
   const practice = mode === 'praticar';
   const sizes = practice || mode === 'desafio' ? [5, 10, 20] : [10, 20, 30];
   return '<h1>' + modeNames[mode] + '</h1><section class="card">'
-    + (mode === 'simulado' ? '<p>Questões equilibradas entre os quatro assuntos. A nota e a correção aparecem no final.</p>' : '<p>Confira a explicação logo depois de cada resposta.</p>')
+    + (mode === 'simulado' ? '<p>Questões equilibradas entre todos os assuntos de História. A nota e a correção aparecem no final.</p>' : '<p>Confira a explicação logo depois de cada resposta.</p>')
     + '<div class="fields">'
     + (practice ? '<label>Assunto<select id="topic">' + topics.map(t => '<option value="' + t + '"' + (t === topic ? ' selected' : '') + '>' + TOPICS[t] + '</option>').join('')
     + '</select></label><label>Nível<select id="level"><option value="all">Todos os níveis</option>' + LEVELS.map((l, i) => '<option value="' + i + '">' + l + '</option>').join('') + '</select></label>' : '')
@@ -327,6 +331,10 @@ function progressView() {
     ['Raízes do Brasil', statuses.p.stars >= 2],
     ['Historiador Colonial', statuses.c.stars >= 2],
     ['Cidadão Consciente', statuses.r.stars >= 2],
+    ['História das Imigrações', statuses.i.stars >= 2],
+    ['Luta pela Liberdade', statuses.e.stars >= 2],
+    ['Respeito às Crenças', statuses.d.stars >= 2],
+    ['Caçador de Fake News', statuses.k.stars >= 2],
     ['Cinco Acertos Seguidos', best >= 5],
     ['Dez Acertos Seguidos', best >= 10],
     ['Campeão da História', topics.every(t => statuses[t].stars === 3)]
