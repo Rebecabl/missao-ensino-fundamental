@@ -1,6 +1,6 @@
 'use strict';
 
-const TOPICS = { n: 'Numerais', v: 'Verbos', i: 'Interjeições', s: 'Sujeito e Predicado' };
+const TOPICS = { n: 'Numerais', v: 'Verbos', i: 'Interjeições', s: 'Sujeito e Predicado', t: 'Texto e estudo do texto' };
 const LEVELS = ['Fácil', 'Intermediário', 'Desafiador'];
 const QUESTIONS = [];
 function question(topic, level, sub, type, prompt, answer, choices, explanation, tip) {
@@ -270,5 +270,35 @@ question('s', 2, 'Classificação de sujeitos', 'match', 'Relacione cada oraçã
 ], ['Sujeito simples', 'Sujeito composto', 'Sujeito simples (no plural)'],
 'Um único núcleo no plural continua sendo sujeito simples; dois núcleos formam sujeito composto.',
 'Observe quantos núcleos existem em cada sujeito.');
+
+for (const [prompt, answer, options, explanation, tip] of [
+  ['Leia o bilhete: “Mãe, fui à casa da Tia Bia fazer a tarefa. Volto às 17h. Beijos, Lucas.” Qual é a finalidade desse texto?', 'Dar um aviso rápido sobre onde Lucas está e quando volta', 'Dar um aviso rápido sobre onde Lucas está e quando volta|Contar uma fábula com animais|Ensinar uma receita de bolo', 'Bilhetes são textos curtos usados para recados e avisos do cotidiano.', 'Observe que o texto é curto e dirigido diretamente à mãe.'],
+  ['No bilhete de Lucas (“Volto às 17h”), essa informação está:', 'Explícita (escrita diretamente no texto)', 'Explícita (escrita diretamente no texto)|Oculta sem nenhuma pista|Errada', 'O horário “17h” aparece escrito claramente no texto.', 'Informação explícita é a que está escrita com todas as letras.'],
+  ['Leia: “Marina abriu a geladeira, olhou os ingredientes e começou a bater os ovos.” O que podemos inferir que Marina vai fazer?', 'Preparar alguma comida ou receita', 'Preparar alguma comida ou receita|Dormir na sala|Viajar de avião', 'Geladeira, ingredientes e ovos batidos dão pistas claras de preparo de alimento.', 'Junte as pistas da frase para concluir a ação.'],
+  ['Qual gênero textual costuma apresentar animais com características humanas e terminar com uma moral?', 'Fábula', 'Fábula|Notícia|Lista de compras', 'Fábulas usam histórias curtas (muitas vezes com animais) para ensinar uma lição.', 'Pense em histórias como “A cigarra e a formiga”.'],
+  ['Qual gênero textual tem como objetivo principal informar fatos reais que aconteceram recentemente?', 'Notícia', 'Notícia|Poema|Lenda', 'A notícia responde a perguntas como o quê, quem, quando e onde sobre fatos reais.', 'Pense nos textos publicados em jornais.'],
+  ['Leia: “O cachorro correu atrás da bola. Ele a alcançou perto do portão.” A palavra “Ele” substitui:', 'O cachorro', 'O cachorro|O portão|A bola', '“Ele” evita repetir “O cachorro” na segunda frase.', 'Veja quem praticou a ação de correr na primeira frase.'],
+  ['Na mesma frase (“Ele a alcançou perto do portão”), a palavra “a” substitui:', 'A bola', 'A bola|O cachorro|O portão', '“a” é um pronome feminino que retoma “a bola”.', 'Pergunte: o que o cachorro alcançou?'],
+  ['Leia o trecho: “Bateu o sinal. Todos guardaram os cadernos correndo e formaram fila no pátio.” Onde provavelmente estão os personagens?', 'Na escola', 'Na escola|No supermercado|Na praia', 'Sinal, cadernos, fila e pátio são pistas típicas do ambiente escolar.', 'Observe os objetos e o local citados.'],
+  ['Um texto instrucional (como um manual de jogo ou receita) usa muitos verbos no:', 'Imperativo (como misture, recorte, avance)', 'Imperativo (como misture, recorte, avance)|Passado distante apenas|Sem nenhum verbo', 'Verbos que dão instruções ou passos ajudam o leitor a executar a tarefa.', 'Pense nos comandos de uma receita: “misture”, “asse”.'],
+  ['Em uma entrevista, o papel das perguntas e respostas é:', 'Conhecer opiniões, histórias e informações de uma pessoa', 'Conhecer opiniões, histórias e informações de uma pessoa|Fazer contas de divisão|Desenhar mapas', 'A entrevista alterna perguntas do entrevistador e respostas do entrevistado.', 'Lembre de diálogos em jornais ou TV.'],
+  ['O título de um texto serve para:', 'Antecipar o assunto principal e chamar a atenção do leitor', 'Antecipar o assunto principal e chamar a atenção do leitor|Substituir toda a história|Mostrar apenas o número de páginas', 'O título resume ou indica o tema tratado no texto.', 'Leia o título antes de começar a leitura.'],
+  ['Em um poema, cada linha é chamada de verso e o conjunto de versos separados por um espaço chama-se:', 'Estrofe', 'Estrofe|Parágrafo de notícia|Legenda', 'Poemas são organizados em versos e estrofes.', 'Diferencie linhas de prosa (parágrafos) das linhas de poema (versos).'],
+  ['Leia: “Mesmo com o céu nublado, Pedro levou o boné e o protetor solar.” A palavra “Mesmo” indica uma ideia de:', 'Oposição / contraste', 'Oposição / contraste|Tempo futuro|Multiplicação', 'Levar boné e protetor contrasta com o fato de o céu estar nublado.', '“Mesmo com” funciona como “apesar de”.'],
+  ['Um texto de opinião (como uma carta do leitor) tem como objetivo principal:', 'Defender um ponto de vista com argumentos', 'Defender um ponto de vista com argumentos|Listar preços de mercado|Ensinar a montar um brinquedo', 'Quem escreve opinião apresenta o que pensa e explica os motivos.', 'Procure expressões como “acredito que”, “por isso”.'],
+  ['As aspas (“ ”) em uma reportagem costumam indicar:', 'A fala exata de alguém entrevistado ou citação', 'A fala exata de alguém entrevistado ou citação|O fim da reportagem|Um erro de ortografia', 'Aspas separam a fala de outra pessoa dentro do texto.', 'Observe quando o jornalista reproduz exatamente o que alguém disse.'],
+  ['Em uma tirinha ou história em quadrinhos, o que ajuda a entender a história além das palavras?', 'As imagens, expressões dos personagens e o formato dos balões', 'As imagens, expressões dos personagens e o formato dos balões|Apenas a cor da capa|Somente o índice', 'Quadrinhos unem linguagem verbal (texto) e não verbal (desenhos).', 'Observe o rosto e os gestos dos personagens.'],
+  ['Ler um texto com atenção significa identificar quem participa, o que acontece, onde e por quê.', 'Verdadeiro', 'Verdadeiro|Falso', 'Essas perguntas-chave ajudam na compreensão completa de qualquer texto.', 'Use as perguntas: quem? o quê? onde? por quê?'],
+  ['Apenas textos longos de livros têm sentido completo; bilhetes e placas não são textos.', 'Falso', 'Verdadeiro|Falso', 'Qualquer enunciado que comunica uma mensagem com sentido em uma situação é um texto.', 'Uma placa de “Silêncio” na biblioteca já comunica uma mensagem completa.']
+]) {
+  question('t', options.startsWith('Verdadeiro') ? 1 : 0, 'Estudo do texto', options.startsWith('Verdadeiro') ? 'bool' : 'choice', prompt, answer, options.split('|'), explanation, tip);
+}
+
+for (const [prompt, pairs, explanation] of [
+  ['Relacione cada gênero textual à sua principal função.', [['Receita culinária', 'Ensinar a preparar um alimento'], ['Notícia', 'Informar um fato real'], ['Fábula', 'Contar história com ensinamento']], 'Cada gênero textual cumpre um papel na comunicação.'],
+  ['Relacione os elementos de estudo do texto.', [['Informação explícita', 'Está escrita diretamente no texto'], ['Inferência', 'Conclusão tirada pelas pistas do texto'], ['Coesão', 'Ligação entre as partes e palavras do texto']], 'Essas habilidades tornam a leitura muito mais clara.']
+]) {
+  question('t', 2, 'Gêneros e compreensão', 'match', prompt, pairs, pairs.map(p => p[1]), explanation, 'Observe a função de cada elemento no texto.');
+}
 question('i', 2, 'Associação', 'match', 'Ligue cada fala à reação que ela indica.', [['Ai! Pisei num espinho.', 'Dor'], ['Ufa! Consegui recuperar a foto.', 'Alívio'], ['Oba! Amanhã tem festa.', 'Alegria']], ['Dor', 'Alívio', 'Alegria'], 'O espinho dói, a recuperação traz alívio e a festa anima a personagem.', 'Use a segunda parte de cada fala para entender a reação.');
 question('i', 2, 'Construção de falas', 'order', 'Organize as palavras. Comece pela interjeição que comemora a vitória.', ['Viva!', 'Nossa', 'equipe', 'venceu.'], ['Viva!', 'Nossa', 'equipe', 'venceu.'], '“Viva!” expressa a alegria de vencer.', 'A primeira parte pode ser lida sozinha como uma comemoração.');

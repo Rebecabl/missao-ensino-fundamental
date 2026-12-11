@@ -1,12 +1,12 @@
 'use strict';
-const CACHE = 'missao-geografia-v1';
+const CACHE = 'missao-geografia-v2';
 const FILES = [
   './',
   './index.html',
-  './css/style.css?v=1',
-  './js/app.js?v=1',
-  './js/questions.js?v=1',
-  './js/lessons.js?v=1',
+  './css/style.css?v=2',
+  './js/app.js?v=2',
+  './js/questions.js?v=2',
+  './js/lessons.js?v=2',
   './assets/lumi.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',

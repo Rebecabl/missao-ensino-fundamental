@@ -17,6 +17,7 @@ const SVG_PATHS = {
   v: '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
   i: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
   s: '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M12 3v18"/>',
+  t: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/>',
   praticar: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   revisar: '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   desafio: '<path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
@@ -363,6 +364,7 @@ function progressView() {
     ['Explorador dos Verbos', statuses.v.stars >= 2],
     ['Mestre das Interjeições', statuses.i.stars >= 2],
     ['Mestre das Orações', statuses.s.stars >= 2],
+    ['Leitor Atento', statuses.t.stars >= 2],
     ['Cinco Acertos Seguidos', best >= 5],
     ['Dez Acertos Seguidos', best >= 10],
     ['Campeão do Português', topics.every(t => statuses[t].stars === 3)]

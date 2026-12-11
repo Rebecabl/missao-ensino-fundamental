@@ -4,7 +4,8 @@ const TOPICS = {
   p: 'Paisagens e espaço',
   m: 'Cartografia e orientação',
   n: 'Relevo, clima e água',
-  b: 'Brasil e meio ambiente'
+  b: 'Brasil e meio ambiente',
+  r: 'Regiões do Brasil'
 };
 const LEVELS = ['Fácil', 'Intermediário', 'Desafiador'];
 const QUESTIONS = [];
@@ -146,4 +147,37 @@ for (const [prompt, pairs, explanation] of [
   ['Relacione as regiões do Brasil a estados que fazem parte delas.', [['Norte', 'Amazonas e Pará'], ['Sudeste', 'São Paulo e Minas Gerais'], ['Sul', 'Paraná e Rio Grande do Sul']], 'Conhecer os estados ajuda a localizar cada região no mapa.']
 ]) {
   question('b', 2, 'Brasil e preservação', 'match', prompt, pairs, pairs.map(p => p[1]), explanation, 'Combine cada região, bioma ou cor ao seu significado.');
+}
+
+// =========================================================
+// 5. REGIÕES DO BRASIL (r) — 20 questões
+// =========================================================
+for (const [prompt, answer, options, explanation, tip] of [
+  ['Qual região do Brasil possui 7 estados, incluindo Amazonas, Pará e Tocantins?', 'Região Norte', 'Região Norte|Região Sul|Região Sudeste', 'Os 7 estados do Norte são AC, AM, AP, PA, RO, RR e TO.', 'É a maior região em extensão territorial.'],
+  ['Em qual região os rios funcionam como verdadeiras “estradas” importantes para o transporte de pessoas e mercadorias?', 'Região Norte', 'Região Norte|Região Sul|Região Centro-Oeste', 'Na Amazônia, muitos deslocamentos dependem de barcos pelos rios.', 'Pense na Bacia Amazônica.'],
+  ['Qual região possui 9 estados e tem a maior faixa de litoral do Brasil?', 'Região Nordeste', 'Região Nordeste|Região Centro-Oeste|Região Sul', 'Todos os 9 estados nordestinos são banhados pelo Oceano Atlântico.', 'Vai do Maranhão à Bahia.'],
+  ['Qual sub-região do Nordeste é conhecida pelo clima semiárido e pelas chuvas irregulares?', 'Sertão', 'Sertão|Zona da Mata|Pantanal', 'O Sertão nordestino abriga o bioma Caatinga.', 'Fica no interior do Nordeste.'],
+  ['Qual é a única região brasileira que NÃO é banhada pelo mar (oceano)?', 'Região Centro-Oeste', 'Região Centro-Oeste|Região Norte|Região Sul', 'Goiás, Mato Grosso, Mato Grosso do Sul e o Distrito Federal ficam todos no interior do continente.', 'Olhe o centro do mapa do Brasil.'],
+  ['O Distrito Federal, onde fica Brasília, está localizado dentro da:', 'Região Centro-Oeste', 'Região Centro-Oeste|Região Sudeste|Região Nordeste', 'Brasília foi inaugurada em 1960 no Planalto Central.', 'Fica no centro do país, cercado por Goiás.'],
+  ['Qual região concentra os estados de São Paulo, Rio de Janeiro, Minas Gerais e Espírito Santo?', 'Região Sudeste', 'Região Sudeste|Região Sul|Região Norte', 'Esses 4 estados formam a região mais populosa do país.', 'Reúne SP, RJ, MG e ES.'],
+  ['Qual estado do Sudeste é o único que não tem saída direta para o mar?', 'Minas Gerais', 'Minas Gerais|Rio de Janeiro|Espírito Santo', 'SP, RJ e ES têm litoral; Minas Gerais fica no interior.', 'Lembre das praias de SP, RJ e ES.'],
+  ['Qual é a menor região do Brasil em área territorial?', 'Região Sul', 'Região Sul|Região Norte|Região Nordeste', 'Paraná, Santa Catarina e Rio Grande do Sul formam a Região Sul.', 'São apenas 3 estados no extremo sul.'],
+  ['Por estar abaixo do Trópico de Capricórnio, qual região tem estações do ano mais bem definidas e invernos mais frios?', 'Região Sul', 'Região Sul|Região Norte|Região Nordeste', 'No inverno, cidades serranas do Sul chegam a registrar geada e até neve.', 'Fica mais distante da Linha do Equador.'],
+  ['Qual órgão oficial do governo brasileiro realiza o Censo e define a divisão regional do país?', 'IBGE', 'IBGE|ONU|FIFA', 'O Instituto Brasileiro de Geografia e Estatística (IBGE) organiza os dados e mapas oficiais do Brasil.', 'A sigla começa com Instituto Brasileiro de Geografia.'],
+  ['O Pantanal, maior planície alagável do mundo, fica principalmente em qual região?', 'Centro-Oeste (MT e MS)', 'Centro-Oeste (MT e MS)|Sul (RS)|Nordeste (BA)', 'O Pantanal estende-se principalmente por Mato Grosso e Mato Grosso do Sul.', 'Fica no Centro-Oeste brasileiro.'],
+  ['A Zona Franca de Manaus, importante polo industrial de eletrônicos, fica na Região:', 'Norte', 'Norte|Sudeste|Sul', 'Manaus é a capital do estado do Amazonas.', 'Manaus fica no coração da Região Norte.'],
+  ['A Região Nordeste reúne expressões culturais como o frevo, o maracatu, o baião e a literatura de cordel.', 'Verdadeiro', 'Verdadeiro|Falso', 'Essas manifestações nasceram e floresceram nos estados nordestinos.', 'Pense nas festas juninas, no carnaval de Pernambuco e na música nordestina.'],
+  ['A Região Sudeste é a menos populosa do Brasil.', 'Falso', 'Verdadeiro|Falso', 'Pelo contrário: o Sudeste concentra cerca de 40% de toda a população brasileira.', 'São Paulo e Rio de Janeiro ficam no Sudeste.'],
+  ['O estado do Tocantins faz parte da Região Norte do Brasil.', 'Verdadeiro', 'Verdadeiro|Falso', 'Criado em 1988, o Tocantins integra a Região Norte na divisão oficial do IBGE.', 'Apesar de ficar próximo ao Centro-Oeste, pertence ao Norte.'],
+  ['Cada uma das 5 regiões do Brasil apresenta semelhanças naturais, históricas e econômicas entre seus estados.', 'Verdadeiro', 'Verdadeiro|Falso', 'O IBGE agrupa os estados considerando características geográficas, sociais e econômicas em comum.', 'Regionalizar ajuda a planejar e estudar o país.']
+]) {
+  question('r', options.startsWith('Verdadeiro') ? 1 : 0, 'As 5 regiões do Brasil', options.startsWith('Verdadeiro') ? 'bool' : 'choice', prompt, answer, options.split('|'), explanation, tip);
+}
+
+for (const [prompt, pairs, explanation] of [
+  ['Relacione cada região à sua característica marcante.', [['Norte', 'Maior região e Floresta Amazônica'], ['Nordeste', '9 estados e extenso litoral'], ['Centro-Oeste', 'Brasília e Pantanal']], 'Cada região tem identidade própria no território brasileiro.'],
+  ['Relacione as regiões Sudeste e Sul aos seus destaques.', [['Sudeste', 'Maior população e polo industrial'], ['Sul', '3 estados e clima mais frio'], ['Distrito Federal', 'Sede do governo federal (Brasília)']], 'Observe a distribuição populacional e climática do país.'],
+  ['Relacione os estados às suas capitais.', [['Amazonas (Norte)', 'Manaus'], ['Bahia (Nordeste)', 'Salvador'], ['Rio Grande do Sul (Sul)', 'Porto Alegre']], 'Conhecer estados e capitais facilita a leitura de mapas do Brasil.']
+]) {
+  question('r', 2, 'Mapa do Brasil', 'match', prompt, pairs, pairs.map(p => p[1]), explanation, 'Lembre da posição de cada estado no mapa.');
 }
