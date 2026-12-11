@@ -178,7 +178,7 @@ function home() {
   const pendingCount = pending().size;
   return '<p><a class="btn" href="../">Todas as matérias</a></p>'
     + '<section class="hero"><div><p class="kicker">Matemática</p><h1>Missão Matemática</h1><p>Oi, eu sou a Lumi! Escolha sua próxima missão.</p></div><img src="./assets/lumi.svg" alt="Lumi, um livro sorridente com uma estrela" width="192" height="192"></section>'
-    + (data.round && !data.round.done ? '<div class="card row between"><strong>Rodada em andamento</strong>' + link('Continuar', 'rodada', 'primary') + '</div>' : '')
+    + (data.round && !data.round.done ? '<div class="card row between"><strong>Você tem uma missão aberta</strong>' + link('Continuar', 'rodada', 'primary') + '</div>' : '')
     + '<h2 class="heading">Trilha de aprendizagem</h2><div class="grid">'
     + topics.map(moduleTile).join('') + '</div>'
     + '<h2 class="heading">Missões de treino</h2><div class="grid">'
@@ -222,19 +222,19 @@ function lessonView(topic, index) {
 
 function config(mode, topic) {
   if (mode === 'revisar') {
-    return '<h1>Revisar erros</h1><section class="card"><h2>' + (pending().size ? pending().size + ' questões para tentar de novo' : 'Sua revisão está em dia!')
+    return '<p>' + link('Voltar às missões', 'inicio') + '</p><h1>Revisar erros</h1><section class="card"><h2>' + (pending().size ? pending().size + ' questões para tentar de novo' : 'Sua revisão está em dia!')
       + '</h2><p>As questões que você errar aparecem aqui. Um acerto tira a questão da lista.</p>'
       + (pending().size ? button('Começar revisão', 'start', 'data-mode="revisar"', 'primary') : link('Praticar agora', 'praticar', 'primary')) + '</section>';
   }
   const practice = mode === 'praticar';
   const sizes = practice || mode === 'desafio' ? [5, 10, 20] : [10, 20, 30];
-  return '<h1>' + modeNames[mode] + '</h1><section class="card">'
+  return '<p>' + link('Voltar às missões', 'inicio') + '</p><h1>' + modeNames[mode] + '</h1><section class="card">'
     + (mode === 'simulado' ? '<p>Questões equilibradas entre os quatro assuntos. A nota e a correção aparecem no final.</p>' : '<p>Confira a explicação logo depois de cada resposta.</p>')
     + '<div class="fields">'
     + (practice ? '<label>Assunto<select id="topic">' + topics.map(t => '<option value="' + t + '"' + (t === topic ? ' selected' : '') + '>' + TOPICS[t] + '</option>').join('')
     + '</select></label><label>Nível<select id="level"><option value="all">Todos os níveis</option>' + LEVELS.map((l, i) => '<option value="' + i + '">' + l + '</option>').join('') + '</select></label>' : '')
     + '<label>Número de questões<select id="count">' + sizes.map(size => '<option>' + size + '</option>').join('') + '</select></label></div>'
-    + button('Começar', 'start', 'data-mode="' + mode + '"', 'primary') + '</section>';
+    + button('Começar missão', 'start', 'data-mode="' + mode + '"', 'primary') + '</section>';
 }
 
 function start(mode, settings) {
@@ -297,7 +297,7 @@ function roundView() {
     blank: 'Complete a frase'
   };
   spoken = q.prompt;
-  return '<p class="kicker">' + modeNames[round.mode] + ' · Questão ' + (round.position + 1) + ' de ' + round.items.length + '</p>'
+  return '<p>' + link('Voltar às missões', 'inicio') + '</p><p class="kicker">' + modeNames[round.mode] + ' · Questão ' + (round.position + 1) + ' de ' + round.items.length + '</p>'
     + progress(round.answers.length, round.items.length, 'Questões respondidas')
     + '<section class="card"><div class="row between"><p class="pill">' + TOPICS[q.topic] + ' · ' + LEVELS[q.level] + '</p>' + listenButton() + '</div>'
     + '<p class="muted">' + format[q.type] + ' · ' + q.sub + '</p><h1 class="prompt">' + escape(q.prompt) + '</h1>'
@@ -329,7 +329,7 @@ function answerArea(q, item, attempt) {
 }
 
 function resultStats(s) {
-  return '<div class="stats">' + [['Exercícios', s.count], ['Acertos', s.hits], ['Erros', s.errors], ['Aproveitamento', s.rate + '%']]
+  return '<div class="stats">' + [['Exercícios', s.count], ['Acertos', s.hits], ['Erros', s.errors], ['Taxa de acerto', s.rate + '%']]
     .map(([label, number]) => '<div class="stat"><strong>' + number + '</strong>' + label + '</div>').join('') + '</div>';
 }
 
@@ -347,7 +347,7 @@ function results(round) {
       const score = stats(round.answers.filter(a => byId.get(a.id).topic === topic));
       return score.count ? '<p><strong>' + TOPICS[topic] + '</strong> · ' + score.hits + ' de ' + score.count + ' acertos</p>' : '';
     }).join('') + '<p>' + (review.length ? '<strong>Vale revisar</strong> · ' + review.map(t => TOPICS[t]).join(', ') : 'Você acertou todas nesta rodada!') + '</p></section>'
-    + '<section class="card"><h2>Correção comentada</h2>' + round.answers.map((a, i) => {
+    + '<section class="card"><h2>Veja suas respostas</h2>' + round.answers.map((a, i) => {
       const q = byId.get(a.id);
       return '<details><summary>' + svgIcon(a.ok ? 'check' : 'revisar') + '<span>' + (a.ok ? 'Acerto' : 'Para revisar') + ' · Questão ' + (i + 1) + ' · ' + TOPICS[q.topic] + '</span></summary><p class="prompt">' + escape(q.prompt) + '</p><p><strong>Sua resposta</strong> · ' + escape(formatAnswer(q, a.value)) + '</p><div class="feedback ' + (a.ok ? 'good' : 'retry') + '">' + explanation(q, a) + '</div></details>';
     }).join('') + '</section><div class="row">' + (round.mode !== 'revisar' ? button(exam ? 'Refazer simulado' : 'Jogar de novo', 'restart', '', 'primary') : link('Ver minha revisão', 'revisar', 'primary')) + link('Meu Progresso', 'progresso') + '</div>';

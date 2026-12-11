@@ -1,12 +1,12 @@
 'use strict';
-const CACHE = 'missao-portugues-v6';
+const CACHE = 'missao-portugues-v7';
 const FILES = [
   './',
   './index.html',
-  './css/style.css?v=6',
-  './js/app.js?v=6',
-  './js/questions.js?v=6',
-  './js/lessons.js?v=6',
+  './css/style.css?v=7',
+  './js/app.js?v=7',
+  './js/questions.js?v=7',
+  './js/lessons.js?v=7',
   './assets/lumi.svg',
   './assets/icon-192.png',
   './assets/icon-512.png',
